@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Attendance System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>Smart Attendance System</h1>
+        <p>Webcam face recognition • Student management • Reports</p>
+      </div>
+      <div class="status-pill" id="api-status">API: checking…</div>
+    </header>
+
+    <main class="app-main">
+      <section class="card">
+        <h2>Student Registration</h2>
+        <form id="student-form" class="form-grid">
+          <label>
+            Roll / ID
+            <input type="text" id="student-id" required />
+          </label>
+          <label>
+            Name
+            <input type="text" id="student-name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" id="student-email" />
+          </label>
+          <label>
+            Course
+            <input type="text" id="student-course" />
+          </label>
+          <button type="submit" class="btn primary">Create Student</button>
+        </form>
+        <div id="student-form-message" class="msg"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Students</h2>
+          <button id="refresh-students" class="btn ghost">Refresh</button>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Roll</th>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Face?</th>
+                <th>Select</th>
+              </tr>
+            </thead>
+            <tbody id="students-body"></tbody>
+          </table>
+        </div>
+        <div class="inline-status">
+          Selected student for face registration:
+          <span id="selected-student-label" class="pill pill-muted">None</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Webcam & Face Registration</h2>
+        <div class="webcam-layout">
+          <div class="webcam-view">
+            <video id="video" autoplay playsinline></video>
+            <canvas id="canvas" class="hidden"></canvas>
+            <div class="webcam-overlay" id="webcam-overlay">Click “Start camera”</div>
+          </div>
+          <div class="webcam-controls">
+            <button id="start-camera" class="btn primary">Start camera</button>
+            <button id="stop-camera" class="btn ghost">Stop camera</button>
+            <button id="capture-register" class="btn" disabled>
+              Capture &amp; Register Face
+            </button>
+            <button id="capture-recognize" class="btn" disabled>
+              Capture &amp; Recognize + Mark
+            </button>
+            <p class="hint">
+              Select a student above, start the camera, then use
+              <strong>Capture &amp; Register Face</strong> to store a face encoding.
+            </p>
+            <p class="hint">
+              Use <strong>Capture &amp; Recognize + Mark</strong> to recognize the face
+              and mark today's attendance automatically.
+            </p>
+          </div>
+        </div>
+        <div id="webcam-message" class="msg"></div>
+      </section>
+
+      <section class="card">
+        <h2>Attendance & Reports</h2>
+        <div class="form-grid">
+          <label>
+            Start date
+            <input type="date" id="report-start" required />
+          </label>
+          <label>
+            End date
+            <input type="date" id="report-end" required />
+          </label>
+          <label>
+            Student IDs (optional, comma-separated DB IDs)
+            <input type="text" id="report-student-ids" placeholder="e.g. 1,2,3" />
+          </label>
+        </div>
+        <div class="report-actions">
+          <button id="btn-generate-report" class="btn primary">
+            Generate Excel report
+          </button>
+          <a id="download-link" class="btn ghost hidden" href="#" target="_blank">
+            Download last report
+          </a>
+        </div>
+        <hr />
+        <h3>Email report</h3>
+        <div class="form-grid">
+          <label>
+            To email
+            <input type="email" id="email-to" placeholder="teacher@example.com" />
+          </label>
+          <label>
+            Subject (optional)
+            <input type="text" id="email-subject" />
+          </label>
+        </div>
+        <button id="btn-email-report" class="btn">
+          Generate &amp; send report by email
+        </button>
+        <div id="report-message" class="msg"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Backend: FastAPI · DB: SQLite · Face: face_recognition</span>
+      <span id="now"></span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

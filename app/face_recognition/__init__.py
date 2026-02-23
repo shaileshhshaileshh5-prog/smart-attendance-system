@@ -1,0 +1,1 @@
+from app.face_recognition.encoder import encode_face
